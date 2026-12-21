@@ -514,6 +514,54 @@ input,textarea,select{font:inherit}
 
 </div>
 
+<style>
+#cbOverlay{position:fixed;inset:0;background:rgba(20,35,26,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:100000}
+#cbOverlay.on{display:flex}
+#cbCard{background:#fbf9f3;border-radius:24px;max-width:440px;width:100%;max-height:92vh;overflow:auto;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.35);font-family:'Inter',system-ui,sans-serif;color:#22301f}
+#cbHead{background:#ffffff;padding:28px 24px 20px;text-align:center;border-bottom:1px solid #ece6d2;border-radius:24px 24px 0 0}
+#cbHead .logo{font-family:'Fraunces',Georgia,serif;font-size:30px;font-weight:600;color:#2f5d2a}
+#cbHead .sub{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8a7a52;margin-top:2px}
+#cbClose{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:#e9e6dc;color:#4d5b4a;font-size:20px;cursor:pointer;line-height:1}
+#cbBody{padding:24px}
+#cbBody h3{font-family:'Fraunces',Georgia,serif;font-size:26px;line-height:1.25;text-align:center;margin:0 0 6px}
+#cbBody .lead{text-align:center;color:#4d5b4a;font-size:16px;margin:0 0 20px}
+#cbBody label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+#cbBody label i{color:#c0392b;font-style:normal}
+#cbBody input[type=text],#cbBody input[type=tel],#cbBody input[type=number]{width:100%;box-sizing:border-box;padding:13px 16px;border:1px solid #d9d3bb;border-radius:999px;font:inherit;font-size:16px;background:#fffdf8}
+#cbBody .row{display:flex;gap:10px;align-items:center}
+#cbBody .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#4d5b4a;margin:16px 0;font-weight:400}
+#cbBody .chk input{margin-top:3px;width:18px;height:18px;flex:none}
+#cbSubmit{width:100%;background:#2f5d2a;color:#fff;border:0;border-radius:999px;padding:15px;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+#cbSubmit:disabled{background:#d8d2bd;color:#8c8770;cursor:not-allowed}
+#cbErr{color:#c0392b;font-size:13px;min-height:18px;margin-top:8px;text-align:center}
+#cbReload{border:0;background:#efe6cf;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;color:#7a5a1a;flex:none}
+</style>
+<div id="cbOverlay" role="dialog" aria-modal="true" aria-labelledby="cbTitle">
+  <div id="cbCard">
+    <button id="cbClose" type="button" aria-label="Close">&times;</button>
+    <div id="cbHead"><div class="logo">Viha</div><div class="sub">Nutrition Clinic</div></div>
+    <div id="cbBody">
+      <div id="cbForm">
+        <h3 id="cbTitle">Didn't find what you were looking for?</h3>
+        <p class="lead">Get a call back from our nutritionist</p>
+        <label for="cbName">Name <i>*</i></label>
+        <input id="cbName" type="text" placeholder="Your name" autocomplete="name">
+        <label for="cbPhone">Phone <i>*</i></label>
+        <input id="cbPhone" type="tel" placeholder="Mobile number" autocomplete="tel" inputmode="tel">
+        <label for="cbAns">Solve to verify <i>*</i>: <b id="cbQ"></b></label>
+        <div class="row"><input id="cbAns" type="number" placeholder="Your answer" inputmode="numeric"><button id="cbReload" type="button" aria-label="New question">&#8635;</button></div>
+        <label class="chk"><input id="cbOk" type="checkbox"><span>I agree to receive calls or messages from Viha Nutrition Clinic about my request.</span></label>
+        <button id="cbSubmit" type="button" disabled>Submit</button>
+        <div id="cbErr"></div>
+      </div>
+      <div id="cbDone" style="display:none;text-align:center;padding:20px 0">
+        <h3>Thank you</h3>
+        <p class="lead" id="cbDoneTxt">We will call you back soon.</p>
+        <button id="cbDoneBtn" type="button" style="background:#2f5d2a;color:#fff;border:0;border-radius:999px;padding:13px 28px;font:inherit;font-weight:600;cursor:pointer">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
 <a id="waBtn" href="#" target="_blank" rel="noopener" style="display:none;position:fixed;left:20px;bottom:20px;z-index:50;background:#25d366;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:13px 20px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25)">Chat on WhatsApp</a>
 <elevenlabs-convai agent-id="agent_0101mac2yp64e0f8vxwdnxksek38"></elevenlabs-convai>
 <script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
@@ -606,6 +654,42 @@ function submitForm(){
   $('clearMeals').addEventListener('click',function(){S.meals=[];save();render();});
   $('resetAll').addEventListener('click',function(){S=seed();save();render();});
   render();
+})();
+
+(function(){
+  var ov=document.getElementById('cbOverlay'),a=0,b=0,shown=false;
+  function g(i){return document.getElementById(i);}
+  function q(){a=2+Math.floor(Math.random()*8);b=2+Math.floor(Math.random()*8);g('cbQ').textContent=a+' + '+b+' = ?';g('cbAns').value='';check();}
+  function valid(){
+    var ph=g('cbPhone').value.replace(/[^0-9]/g,'');if(ph.length>10&&ph.indexOf('91')===0)ph=ph.slice(2);
+    return g('cbName').value.trim().length>1&&ph.length===10&&parseInt(g('cbAns').value,10)===a+b&&g('cbOk').checked;
+  }
+  function check(){g('cbSubmit').disabled=!valid();}
+  function open(){if(shown&&ov.classList.contains('on'))return;shown=true;q();ov.classList.add('on');try{sessionStorage.setItem('viha_cb_seen','1');}catch(e){}setTimeout(function(){g('cbName').focus();},50);}
+  function close(){ov.classList.remove('on');}
+  window.openCallback=function(){g('cbForm').style.display='block';g('cbDone').style.display='none';shown=false;open();};
+  ['cbName','cbPhone','cbAns'].forEach(function(i){g(i).addEventListener('input',check);});
+  g('cbOk').addEventListener('change',check);
+  g('cbReload').addEventListener('click',q);
+  g('cbClose').addEventListener('click',close);
+  g('cbDoneBtn').addEventListener('click',close);
+  ov.addEventListener('click',function(e){if(e.target===ov)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  g('cbSubmit').addEventListener('click',function(){
+    if(!valid()){g('cbErr').textContent='Please check your details and the answer.';return;}
+    g('cbErr').textContent='';
+    var t='Call back request from the website.\nName: '+g('cbName').value.trim()+'\nPhone: '+g('cbPhone').value.trim();
+    if(typeof WA_NUMBER!=='undefined'&&WA_NUMBER){
+      window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(t),'_blank');
+      g('cbDoneTxt').textContent='WhatsApp opened with your details. Press send there and we will call you back.';
+    }else{g('cbDoneTxt').textContent='This is a demo, so nothing was sent.';}
+    g('cbForm').style.display='none';g('cbDone').style.display='block';
+  });
+  var seen=false;try{seen=sessionStorage.getItem('viha_cb_seen')==='1';}catch(e){}
+  if(!seen){
+    setTimeout(open,20000);
+    document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<=0)open();});
+  }
 })();
 </script>
 </body>
