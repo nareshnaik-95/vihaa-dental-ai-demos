@@ -309,13 +309,13 @@ input,textarea,select{font:inherit}
           <circle cx="75" cy="75" r="60" fill="none" stroke="#f3c9a5" stroke-width="14" stroke-linecap="round" stroke-dasharray="271.5 377" transform="rotate(-90 75 75)"></circle>
           <text x="75" y="80" text-anchor="middle" font-size="26" font-family="Fraunces,serif" fill="#ffffff">72%</text>
         </svg>
-        <div style="font-size:14px;color:#b7cdbd">[1,450] of [2,000] kcal</div>
+        <div style="font-size:14px;color:#b7cdbd">1,450 of 2,000 kcal</div>
       </div>
       <div style="flex:1 1 260px;min-width:0;background:#1f3828;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:18px">
         <div style="font-size:14px;color:#b7cdbd">Macros today</div>
-        <div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:14px"><span>Protein</span><span style="color:#b7cdbd">[85] / [110] g</span></div><div style="height:10px;background:#2f4d3a;border-radius:99px"><div style="width:77%;height:10px;background:#8fd18a;border-radius:99px"></div></div></div>
-        <div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:14px"><span>Carbs</span><span style="color:#b7cdbd">[160] / [220] g</span></div><div style="height:10px;background:#2f4d3a;border-radius:99px"><div style="width:72%;height:10px;background:#f3c9a5;border-radius:99px"></div></div></div>
-        <div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:14px"><span>Fats</span><span style="color:#b7cdbd">[45] / [65] g</span></div><div style="height:10px;background:#2f4d3a;border-radius:99px"><div style="width:69%;height:10px;background:#e8845a;border-radius:99px"></div></div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:14px"><span>Protein</span><span style="color:#b7cdbd">85 / 110 g</span></div><div style="height:10px;background:#2f4d3a;border-radius:99px"><div style="width:77%;height:10px;background:#8fd18a;border-radius:99px"></div></div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:14px"><span>Carbs</span><span style="color:#b7cdbd">160 / 220 g</span></div><div style="height:10px;background:#2f4d3a;border-radius:99px"><div style="width:72%;height:10px;background:#f3c9a5;border-radius:99px"></div></div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:14px"><span>Fats</span><span style="color:#b7cdbd">45 / 65 g</span></div><div style="height:10px;background:#2f4d3a;border-radius:99px"><div style="width:69%;height:10px;background:#e8845a;border-radius:99px"></div></div></div>
       </div>
       <div style="flex:1 1 320px;min-width:0;background:#1f3828;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px">
         <div style="font-size:14px;color:#b7cdbd">Weight trend · 8 weeks</div>
@@ -328,24 +328,24 @@ input,textarea,select{font:inherit}
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:20px">
       <div style="flex:1 1 320px;min-width:0;background:#1f3828;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:14px">
-        <div style="font-size:14px;color:#b7cdbd">Water · 6 of 8 glasses</div>
+        <div style="font-size:14px;color:#b7cdbd"><span id="wtxt">Water · 6 of 8 glasses</span> <span style="opacity:.6;font-size:12px">(tap a glass)</span></div>
         <div style="display:flex;flex-wrap:wrap;gap:10px">
           
-            <div style="width:30px;height:44px;border-radius:6px 6px 10px 10px;border:2px solid #7fb4d9;background:#7fb4d9"></div>
+            <div class="glass" data-i="1" style="cursor:pointer;width:30px;height:44px;border-radius:6px 6px 10px 10px;border:2px solid #7fb4d9;background:#7fb4d9"></div>
           
-            <div style="width:30px;height:44px;border-radius:6px 6px 10px 10px;border:2px solid #7fb4d9;background:#7fb4d9"></div>
+            <div class="glass" data-i="2" style="cursor:pointer;width:30px;height:44px;border-radius:6px 6px 10px 10px;border:2px solid #7fb4d9;background:#7fb4d9"></div>
           
-            <div style="width:30px;height:44px;border-radius:6px 6px 10px 10px;border:2px solid #7fb4d9;background:#7fb4d9"></div>
+            <div class="glass" data-i="3" style="cursor:pointer;width:30px;height:44px;border-radius:6px 6px 10px 10px;border:2px solid #7fb4d9;background:#7fb4d9"></div>
           
-            <div style="width:30px;height:44px;border-radius:6px 6px 10px 10px;border:2px solid #7fb4d9;background:#7fb4d9"></div>
+            <div class="glass" data-i="4" style="cursor:pointer;width:30px;height:44px;border-radius:6px 6px 10px 10px;border:2px solid #7fb4d9;background:#7fb4d9"></div>
           
-            <div style="width:30px;height:44px;border-radius:6px 6px 10px 10px;border:2px solid #7fb4d9;background:#7fb4d9"></div>
+            <div class="glass" data-i="5" style="cursor:pointer;width:30px;height:44px;border-radius:6px 6px 10px 10px;border:2px solid #7fb4d9;background:#7fb4d9"></div>
           
-            <div style="width:30px;height:44px;border-radius:6px 6px 10px 10px;border:2px solid #7fb4d9;background:#7fb4d9"></div>
+            <div class="glass" data-i="6" style="cursor:pointer;width:30px;height:44px;border-radius:6px 6px 10px 10px;border:2px solid #7fb4d9;background:#7fb4d9"></div>
           
-            <div style="width:30px;height:44px;border-radius:6px 6px 10px 10px;border:2px solid #7fb4d9;background:transparent"></div>
+            <div class="glass" data-i="7" style="cursor:pointer;width:30px;height:44px;border-radius:6px 6px 10px 10px;border:2px solid #7fb4d9;background:transparent"></div>
           
-            <div style="width:30px;height:44px;border-radius:6px 6px 10px 10px;border:2px solid #7fb4d9;background:transparent"></div>
+            <div class="glass" data-i="8" style="cursor:pointer;width:30px;height:44px;border-radius:6px 6px 10px 10px;border:2px solid #7fb4d9;background:transparent"></div>
           
         </div>
       </div>
@@ -589,6 +589,14 @@ function calc(){
   }else{t.textContent='—';n.textContent='Enter your height and weight above.';}
 }
 function submitForm(){document.getElementById('formWrap').style.display='none';document.getElementById('sentMsg').style.display='block';}
+
+document.querySelectorAll('.glass').forEach(function(g){g.addEventListener('click',function(){
+  var n=+g.dataset.i,all=document.querySelectorAll('.glass'),cur=0;
+  all.forEach(function(x){if(x.style.background.indexOf('rgb')===0||x.style.background==='#7fb4d9')cur++;});
+  var target=(cur===n)?n-1:n;
+  all.forEach(function(x){x.style.background=(+x.dataset.i<=target)?'#7fb4d9':'transparent';});
+  document.getElementById('wtxt').textContent='Water · '+target+' of 8 glasses';
+});});
 </script>
 </body>
 </html>
