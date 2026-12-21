@@ -295,124 +295,80 @@ input,textarea,select{font:inherit}
 </div>
 
 <div id="dashboard" style="background:#14231a;color:#ffffff">
+  <style>
+    #dashboard input{background:#14231a;border:1px solid #3a5a45;color:#fff;border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;min-width:0;width:100%}
+    #dashboard input::placeholder{color:#7f9a88}
+    #dashboard button.dbtn{background:#f3c9a5;color:#14231a;border:0;border-radius:99px;padding:10px 18px;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+    #dashboard button.dghost{background:transparent;color:#b7cdbd;border:1px solid #3a5a45;border-radius:99px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer}
+    #dashboard .lbl{font-size:12px;color:#b7cdbd;display:flex;flex-direction:column;gap:4px;flex:1 1 90px}
+    #dashboard .cell{width:48px;height:32px;border-radius:6px;cursor:pointer;border:0}
+  </style>
   <div style="max-width:1200px;margin:0 auto;padding:80px 24px;display:flex;flex-direction:column;gap:32px">
     <div style="display:flex;flex-direction:column;gap:10px;max-width:680px">
       <div style="font-size:13px;letter-spacing:0.14em;text-transform:uppercase;color:#f3c9a5">Client dashboard</div>
       <h2 style="font-size:40px">Track your progress between visits</h2>
-      <p style="margin:0;font-size:16px;line-height:1.6;color:#b7cdbd">Every client gets a dashboard with their meals, progress and habits. The numbers below are samples.</p>
+      <p style="margin:0;font-size:16px;line-height:1.6;color:#b7cdbd">Try it: log a meal, tap your water glasses, add your weight and mark your days. Everything saves in this browser only.</p>
     </div>
+
+    <div style="background:#1f3828;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:16px">
+      <div style="font-size:14px;color:#b7cdbd">Log a meal</div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end">
+        <label class="lbl" style="flex:2 1 160px">Meal name<input id="mn" placeholder="e.g. Poha and curd"></label>
+        <label class="lbl">Calories<input id="mk" type="number" min="0" placeholder="kcal"></label>
+        <label class="lbl">Protein g<input id="mp" type="number" min="0" placeholder="g"></label>
+        <label class="lbl">Carbs g<input id="mc" type="number" min="0" placeholder="g"></label>
+        <label class="lbl">Fats g<input id="mf" type="number" min="0" placeholder="g"></label>
+        <button class="dbtn" id="addMeal" type="button">Add meal</button>
+      </div>
+      <div id="mealList" style="display:flex;flex-direction:column;gap:6px;font-size:14px"></div>
+      <details style="font-size:14px;color:#b7cdbd">
+        <summary style="cursor:pointer">Change daily goals</summary>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:12px">
+          <label class="lbl">Calories<input id="gk" type="number" min="1"></label>
+          <label class="lbl">Protein g<input id="gp" type="number" min="1"></label>
+          <label class="lbl">Carbs g<input id="gc" type="number" min="1"></label>
+          <label class="lbl">Fats g<input id="gf" type="number" min="1"></label>
+          <button class="dghost" id="saveGoals" type="button">Save goals</button>
+        </div>
+      </details>
+    </div>
+
     <div style="display:flex;flex-wrap:wrap;gap:20px">
       <div style="flex:1 1 260px;min-width:0;background:#1f3828;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:14px;align-items:center">
         <div style="align-self:flex-start;font-size:14px;color:#b7cdbd">Today's calories</div>
-        <svg width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="Calories ring, 72 percent of the daily goal">
+        <svg width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="Calories ring">
           <circle cx="75" cy="75" r="60" fill="none" stroke="#2f4d3a" stroke-width="14"></circle>
-          <circle cx="75" cy="75" r="60" fill="none" stroke="#f3c9a5" stroke-width="14" stroke-linecap="round" stroke-dasharray="271.5 377" transform="rotate(-90 75 75)"></circle>
-          <text x="75" y="80" text-anchor="middle" font-size="26" font-family="Fraunces,serif" fill="#ffffff">72%</text>
+          <circle id="ring" cx="75" cy="75" r="60" fill="none" stroke="#f3c9a5" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 377" transform="rotate(-90 75 75)"></circle>
+          <text id="ringTxt" x="75" y="80" text-anchor="middle" font-size="26" font-family="Fraunces,serif" fill="#ffffff">0%</text>
         </svg>
-        <div style="font-size:14px;color:#b7cdbd">1,450 of 2,000 kcal</div>
+        <div id="kcalTxt" style="font-size:14px;color:#b7cdbd"></div>
       </div>
       <div style="flex:1 1 260px;min-width:0;background:#1f3828;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:18px">
         <div style="font-size:14px;color:#b7cdbd">Macros today</div>
-        <div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:14px"><span>Protein</span><span style="color:#b7cdbd">85 / 110 g</span></div><div style="height:10px;background:#2f4d3a;border-radius:99px"><div style="width:77%;height:10px;background:#8fd18a;border-radius:99px"></div></div></div>
-        <div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:14px"><span>Carbs</span><span style="color:#b7cdbd">160 / 220 g</span></div><div style="height:10px;background:#2f4d3a;border-radius:99px"><div style="width:72%;height:10px;background:#f3c9a5;border-radius:99px"></div></div></div>
-        <div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:14px"><span>Fats</span><span style="color:#b7cdbd">45 / 65 g</span></div><div style="height:10px;background:#2f4d3a;border-radius:99px"><div style="width:69%;height:10px;background:#e8845a;border-radius:99px"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px"><span>Protein</span><span id="pTxt" style="color:#b7cdbd"></span></div><div style="height:10px;background:#2f4d3a;border-radius:99px"><div id="pBar" style="width:0;height:10px;background:#8fd18a;border-radius:99px"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px"><span>Carbs</span><span id="cTxt" style="color:#b7cdbd"></span></div><div style="height:10px;background:#2f4d3a;border-radius:99px"><div id="cBar" style="width:0;height:10px;background:#f3c9a5;border-radius:99px"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px"><span>Fats</span><span id="fTxt" style="color:#b7cdbd"></span></div><div style="height:10px;background:#2f4d3a;border-radius:99px"><div id="fBar" style="width:0;height:10px;background:#e8845a;border-radius:99px"></div></div></div>
       </div>
       <div style="flex:1 1 320px;min-width:0;background:#1f3828;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px">
-        <div style="font-size:14px;color:#b7cdbd">Weight trend · 8 weeks</div>
-        <svg viewBox="0 0 300 120" width="100%" role="img" aria-label="Weight trend line going down over eight weeks" style="display:block">
-          <polyline points="10,20 52,32 94,40 136,52 178,60 220,78 262,88 292,96" fill="none" stroke="#8fd18a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline>
-          <circle cx="292" cy="96" r="5" fill="#f3c9a5"></circle>
-        </svg>
-        <div style="font-size:14px;color:#b7cdbd">Sample trend. Your numbers will appear here.</div>
+        <div style="font-size:14px;color:#b7cdbd">Weight trend · last 8 entries</div>
+        <svg id="wChart" viewBox="0 0 300 120" width="100%" role="img" aria-label="Weight trend" style="display:block"></svg>
+        <div id="wTxt" style="font-size:14px;color:#b7cdbd"></div>
+        <div style="display:flex;gap:10px"><input id="wIn" type="number" step="0.1" min="20" max="300" placeholder="Weight in kg"><button class="dbtn" id="addW" type="button">Log</button></div>
       </div>
     </div>
+
     <div style="display:flex;flex-wrap:wrap;gap:20px">
       <div style="flex:1 1 320px;min-width:0;background:#1f3828;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:14px">
-        <div style="font-size:14px;color:#b7cdbd"><span id="wtxt">Water · 6 of 8 glasses</span> <span style="opacity:.6;font-size:12px">(tap a glass)</span></div>
-        <div style="display:flex;flex-wrap:wrap;gap:10px">
-          
-            <div class="glass" data-i="1" style="cursor:pointer;width:30px;height:44px;border-radius:6px 6px 10px 10px;border:2px solid #7fb4d9;background:#7fb4d9"></div>
-          
-            <div class="glass" data-i="2" style="cursor:pointer;width:30px;height:44px;border-radius:6px 6px 10px 10px;border:2px solid #7fb4d9;background:#7fb4d9"></div>
-          
-            <div class="glass" data-i="3" style="cursor:pointer;width:30px;height:44px;border-radius:6px 6px 10px 10px;border:2px solid #7fb4d9;background:#7fb4d9"></div>
-          
-            <div class="glass" data-i="4" style="cursor:pointer;width:30px;height:44px;border-radius:6px 6px 10px 10px;border:2px solid #7fb4d9;background:#7fb4d9"></div>
-          
-            <div class="glass" data-i="5" style="cursor:pointer;width:30px;height:44px;border-radius:6px 6px 10px 10px;border:2px solid #7fb4d9;background:#7fb4d9"></div>
-          
-            <div class="glass" data-i="6" style="cursor:pointer;width:30px;height:44px;border-radius:6px 6px 10px 10px;border:2px solid #7fb4d9;background:#7fb4d9"></div>
-          
-            <div class="glass" data-i="7" style="cursor:pointer;width:30px;height:44px;border-radius:6px 6px 10px 10px;border:2px solid #7fb4d9;background:transparent"></div>
-          
-            <div class="glass" data-i="8" style="cursor:pointer;width:30px;height:44px;border-radius:6px 6px 10px 10px;border:2px solid #7fb4d9;background:transparent"></div>
-          
-        </div>
+        <div style="font-size:14px;color:#b7cdbd"><span id="wtxt">Water</span> <span style="opacity:.6;font-size:12px">(tap a glass)</span></div>
+        <div id="glasses" style="display:flex;flex-wrap:wrap;gap:10px"></div>
       </div>
       <div style="flex:2 1 420px;min-width:0;background:#1f3828;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:14px">
-        <div style="font-size:14px;color:#b7cdbd">Plan adherence · last 4 weeks</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;max-width:420px">
-          
-            <div style="width:48px;height:32px;border-radius:6px;background:#8fd18a"></div>
-          
-            <div style="width:48px;height:32px;border-radius:6px;background:#5fae63"></div>
-          
-            <div style="width:48px;height:32px;border-radius:6px;background:#8fd18a"></div>
-          
-            <div style="width:48px;height:32px;border-radius:6px;background:#8fd18a"></div>
-          
-            <div style="width:48px;height:32px;border-radius:6px;background:#3f7a4a"></div>
-          
-            <div style="width:48px;height:32px;border-radius:6px;background:#5fae63"></div>
-          
-            <div style="width:48px;height:32px;border-radius:6px;background:#8fd18a"></div>
-          
-            <div style="width:48px;height:32px;border-radius:6px;background:#8fd18a"></div>
-          
-            <div style="width:48px;height:32px;border-radius:6px;background:#8fd18a"></div>
-          
-            <div style="width:48px;height:32px;border-radius:6px;background:#5fae63"></div>
-          
-            <div style="width:48px;height:32px;border-radius:6px;background:#8fd18a"></div>
-          
-            <div style="width:48px;height:32px;border-radius:6px;background:#2f4d3a"></div>
-          
-            <div style="width:48px;height:32px;border-radius:6px;background:#8fd18a"></div>
-          
-            <div style="width:48px;height:32px;border-radius:6px;background:#8fd18a"></div>
-          
-            <div style="width:48px;height:32px;border-radius:6px;background:#5fae63"></div>
-          
-            <div style="width:48px;height:32px;border-radius:6px;background:#8fd18a"></div>
-          
-            <div style="width:48px;height:32px;border-radius:6px;background:#8fd18a"></div>
-          
-            <div style="width:48px;height:32px;border-radius:6px;background:#8fd18a"></div>
-          
-            <div style="width:48px;height:32px;border-radius:6px;background:#3f7a4a"></div>
-          
-            <div style="width:48px;height:32px;border-radius:6px;background:#8fd18a"></div>
-          
-            <div style="width:48px;height:32px;border-radius:6px;background:#8fd18a"></div>
-          
-            <div style="width:48px;height:32px;border-radius:6px;background:#8fd18a"></div>
-          
-            <div style="width:48px;height:32px;border-radius:6px;background:#5fae63"></div>
-          
-            <div style="width:48px;height:32px;border-radius:6px;background:#8fd18a"></div>
-          
-            <div style="width:48px;height:32px;border-radius:6px;background:#8fd18a"></div>
-          
-            <div style="width:48px;height:32px;border-radius:6px;background:#8fd18a"></div>
-          
-            <div style="width:48px;height:32px;border-radius:6px;background:#8fd18a"></div>
-          
-            <div style="width:48px;height:32px;border-radius:6px;background:#5fae63"></div>
-          
-        </div>
+        <div style="font-size:14px;color:#b7cdbd">Plan adherence · last 4 weeks <span style="opacity:.6;font-size:12px">(tap a day to change it)</span></div>
+        <div id="adh" style="display:flex;flex-wrap:wrap;gap:6px;max-width:420px"></div>
         <div style="font-size:13px;color:#b7cdbd">Brighter green means more meals followed that day.</div>
       </div>
     </div>
+    <div><button class="dghost" id="resetAll" type="button">Reset dashboard to sample data</button></div>
   </div>
 </div>
 
@@ -590,13 +546,72 @@ function calc(){
 }
 function submitForm(){document.getElementById('formWrap').style.display='none';document.getElementById('sentMsg').style.display='block';}
 
-document.querySelectorAll('.glass').forEach(function(g){g.addEventListener('click',function(){
-  var n=+g.dataset.i,all=document.querySelectorAll('.glass'),cur=0;
-  all.forEach(function(x){if(x.style.background.indexOf('rgb')===0||x.style.background==='#7fb4d9')cur++;});
-  var target=(cur===n)?n-1:n;
-  all.forEach(function(x){x.style.background=(+x.dataset.i<=target)?'#7fb4d9':'transparent';});
-  document.getElementById('wtxt').textContent='Water · '+target+' of 8 glasses';
-});});
+(function(){
+  var KEY='viha_dash_v1';
+  function seed(){return {g:{k:2000,p:110,c:220,f:65},
+    meals:[{n:'Breakfast',k:380,p:22,c:48,f:11},{n:'Lunch',k:520,p:32,c:62,f:14},{n:'Snack',k:180,p:9,c:20,f:7},{n:'Dinner',k:370,p:22,c:30,f:13}],
+    water:6,w:[72.4,71.8,71.5,71.0,70.7,70.1,69.8,69.4],
+    a:[3,2,3,3,1,2,3,3,3,2,3,0,3,3,2,3,3,3,1,3,3,3,2,3,3,3,3,2]};}
+  var S;
+  try{S=JSON.parse(localStorage.getItem(KEY));}catch(e){S=null;}
+  if(!S||!S.g||!S.meals||!S.a)S=seed();
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+  function $(id){return document.getElementById(id);}
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  var COL=['#2f4d3a','#3f7a4a','#5fae63','#8fd18a'];
+  function sum(k){return S.meals.reduce(function(a,m){return a+(+m[k]||0);},0);}
+  function pct(v,g){return Math.max(0,Math.min(1,g?v/g:0));}
+  function render(){
+    var tk=sum('k'),tp=sum('p'),tc=sum('c'),tf=sum('f'),g=S.g;
+    $('ring').setAttribute('stroke-dasharray',(pct(tk,g.k)*377)+' 377');
+    $('ringTxt').textContent=Math.round(tk/g.k*100)+'%';
+    $('kcalTxt').textContent=tk.toLocaleString()+' of '+g.k.toLocaleString()+' kcal';
+    [['p',tp,g.p],['c',tc,g.c],['f',tf,g.f]].forEach(function(x){
+      $(x[0]+'Txt').textContent=x[1]+' / '+x[2]+' g';
+      $(x[0]+'Bar').style.width=(pct(x[1],x[2])*100)+'%';
+    });
+    $('mealList').innerHTML=S.meals.length?S.meals.map(function(m,i){
+      return '<div style="display:flex;justify-content:space-between;gap:10px;background:#14231a;border-radius:10px;padding:8px 12px"><span>'+esc(m.n||'Meal')+' · '+m.k+' kcal · P '+m.p+' C '+m.c+' F '+m.f+'</span><button type="button" data-del="'+i+'" style="background:none;border:0;color:#e8845a;cursor:pointer;font-size:16px" aria-label="Remove meal">×</button></div>';
+    }).join(''):'<div style="color:#7f9a88">No meals logged yet.</div>';
+    $('gk').value=g.k;$('gp').value=g.p;$('gc').value=g.c;$('gf').value=g.f;
+    // water
+    $('wtxt').textContent='Water · '+S.water+' of 8 glasses';
+    $('glasses').innerHTML=[1,2,3,4,5,6,7,8].map(function(i){
+      return '<div class="glass" data-i="'+i+'" style="cursor:pointer;width:30px;height:44px;border-radius:6px 6px 10px 10px;border:2px solid #7fb4d9;background:'+(i<=S.water?'#7fb4d9':'transparent')+'"></div>';
+    }).join('');
+    // adherence
+    $('adh').innerHTML=S.a.map(function(v,i){return '<button type="button" class="cell" data-d="'+i+'" style="background:'+COL[v]+'" aria-label="Day '+(i+1)+'"></button>';}).join('');
+    // weight
+    var w=S.w.slice(-8),svg=$('wChart');
+    if(w.length){
+      var mn=Math.min.apply(null,w),mx=Math.max.apply(null,w),rg=(mx-mn)||1;
+      var pts=w.map(function(v,i){var x=w.length>1?10+i*(282/(w.length-1)):150;var y=20+(mx-v)/rg*76;return [x,y];});
+      svg.innerHTML=(pts.length>1?'<polyline points="'+pts.map(function(p){return p[0]+','+p[1];}).join(' ')+'" fill="none" stroke="#8fd18a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline>':'')+'<circle cx="'+pts[pts.length-1][0]+'" cy="'+pts[pts.length-1][1]+'" r="5" fill="#f3c9a5"></circle>';
+      var d=w[w.length-1]-w[0];
+      $('wTxt').textContent='Latest '+w[w.length-1].toFixed(1)+' kg'+(w.length>1?' · '+(d<=0?'down ':'up ')+Math.abs(d).toFixed(1)+' kg':'');
+    }
+  }
+  function num(id){var v=parseFloat($(id).value);return isFinite(v)&&v>=0?Math.round(v):0;}
+  $('addMeal').addEventListener('click',function(){
+    var k=num('mk');if(!k){$('mk').focus();return;}
+    S.meals.push({n:$('mn').value.trim(),k:k,p:num('mp'),c:num('mc'),f:num('mf')});
+    ['mn','mk','mp','mc','mf'].forEach(function(i){$(i).value='';});
+    save();render();
+  });
+  $('mealList').addEventListener('click',function(e){var b=e.target.closest('[data-del]');if(!b)return;S.meals.splice(+b.dataset.del,1);save();render();});
+  $('saveGoals').addEventListener('click',function(){
+    function gv(id,def){var v=parseInt($(id).value,10);return v>0?v:def;}
+    S.g={k:gv('gk',S.g.k),p:gv('gp',S.g.p),c:gv('gc',S.g.c),f:gv('gf',S.g.f)};save();render();
+  });
+  $('glasses').addEventListener('click',function(e){var g=e.target.closest('.glass');if(!g)return;var n=+g.dataset.i;S.water=(S.water===n)?n-1:n;save();render();});
+  $('adh').addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(!b)return;var i=+b.dataset.d;S.a[i]=(S.a[i]+1)%4;save();render();});
+  $('addW').addEventListener('click',function(){
+    var v=parseFloat($('wIn').value);if(!(v>=20&&v<=300)){$('wIn').focus();return;}
+    S.w.push(Math.round(v*10)/10);if(S.w.length>30)S.w=S.w.slice(-30);$('wIn').value='';save();render();
+  });
+  $('resetAll').addEventListener('click',function(){S=seed();save();render();});
+  render();
+})();
 </script>
 </body>
 </html>
