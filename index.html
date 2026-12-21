@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Viha Nutrition Clinic</title>
+<title>Viha Nutrition Clinic | Diet plans and AI booking</title>
+<meta name="description" content="Personal diet and nutrition plans for weight, diabetes, PCOS, thyroid and more. Book a consultation or talk to our AI receptionist in English, Hindi or Telugu.">
+<meta name="theme-color" content="#2f5d2a">
+<meta property="og:title" content="Viha Nutrition Clinic">
+<meta property="og:description" content="Healthy eating, booked in under a minute. Talk to our AI receptionist in English, Hindi or Telugu.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f5d2a'/%3E%3Cpath d='M32 14c10 6 14 16 8 28-3 6-9 9-16 8 0-14 2-26 8-36z' fill='%23f3c9a5'/%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:wght@500;600&family=Libre+Franklin:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -368,7 +374,7 @@ input,textarea,select{font:inherit}
         <div style="font-size:13px;color:#b7cdbd">Brighter green means more meals followed that day.</div>
       </div>
     </div>
-    <div><button class="dghost" id="resetAll" type="button">Reset dashboard to sample data</button></div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="dghost" id="clearMeals" type="button">Clear all meals</button><button class="dghost" id="resetAll" type="button">Reset dashboard to sample data</button><span style="font-size:12px;color:#7f9a88">Your entries stay on this device only. Nothing is sent to us.</span></div>
   </div>
 </div>
 
@@ -499,16 +505,16 @@ input,textarea,select{font:inherit}
       <div id="sentMsg" style="display:none">
         <div style="padding:24px 0;display:flex;flex-direction:column;gap:8px">
           <h3 style="font-size:26px;color:#2f5d2a">Thank you</h3>
-          <p style="margin:0;color:#4d5b4a">This is a demo form, so nothing was sent. Connect it to your own email or booking tool to go live.</p>
+          <p style="margin:0;color:#4d5b4a"><span id="sentNote">This is a demo form, so nothing was sent. Add the clinic WhatsApp number to the page to receive real requests.</span></p>
         </div>
       </div>
       <div id="formWrap">
         <div style="display:flex;flex-direction:column;gap:16px">
-          <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">Full name<input type="text" style="padding:12px 14px;border:1px solid #c5c2ae;border-radius:10px;font-size:16px"></label>
-          <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">Phone<input type="tel" style="padding:12px 14px;border:1px solid #c5c2ae;border-radius:10px;font-size:16px"></label>
-          <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">Your goal<select style="padding:12px 14px;border:1px solid #c5c2ae;border-radius:10px;font-size:16px;background:#ffffff"><option>Weight management</option><option>Diabetes or blood sugar</option><option>PCOS or hormonal health</option><option>Gut health</option><option>Other</option></select></label>
-          <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">Preferred date<input type="date" style="padding:12px 14px;border:1px solid #c5c2ae;border-radius:10px;font-size:16px"></label>
-          <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">Message<textarea rows="3" style="padding:12px 14px;border:1px solid #c5c2ae;border-radius:10px;font-size:16px"></textarea></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">Full name<input id="bName" type="text" style="padding:12px 14px;border:1px solid #c5c2ae;border-radius:10px;font-size:16px"></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">Phone<input id="bPhone" type="tel" style="padding:12px 14px;border:1px solid #c5c2ae;border-radius:10px;font-size:16px"></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">Your goal<select id="bGoal" style="padding:12px 14px;border:1px solid #c5c2ae;border-radius:10px;font-size:16px;background:#ffffff"><option>Weight management</option><option>Diabetes or blood sugar</option><option>PCOS or hormonal health</option><option>Gut health</option><option>Other</option></select></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">Preferred date<input id="bDate" type="date" style="padding:12px 14px;border:1px solid #c5c2ae;border-radius:10px;font-size:16px"></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">Message<textarea id="bMsg" rows="3" style="padding:12px 14px;border:1px solid #c5c2ae;border-radius:10px;font-size:16px"></textarea></label>
           <button onclick="submitForm()" style="background:#2f5d2a;color:#ffffff;border:0;padding:15px 28px;border-radius:999px;font-size:16px;font-weight:600;cursor:pointer;min-height:44px">Request consultation</button>
         </div>
       </div>
@@ -533,6 +539,7 @@ input,textarea,select{font:inherit}
 
 </div>
 
+<a id="waBtn" href="#" target="_blank" rel="noopener" style="display:none;position:fixed;left:20px;bottom:20px;z-index:50;background:#25d366;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:13px 20px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25)">Chat on WhatsApp</a>
 <elevenlabs-convai agent-id="agent_0101mac2yp64e0f8vxwdnxksek38"></elevenlabs-convai>
 <script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
 <script>
@@ -544,7 +551,19 @@ function calc(){
     n.textContent=b<18.5?'Below the usual range. A plan can help you build up healthily.':b<25?'Within the usual range.':b<30?'Above the usual range. A plan can help you move back gently.':'Well above the usual range. Please book a consultation for personal advice.';
   }else{t.textContent='—';n.textContent='Enter your height and weight above.';}
 }
-function submitForm(){document.getElementById('formWrap').style.display='none';document.getElementById('sentMsg').style.display='block';}
+// Clinic WhatsApp number, digits only with country code, e.g. 919876543210. Leave empty to keep the demo form.
+var WA_NUMBER='';
+(function(){var b=document.getElementById('waBtn');if(WA_NUMBER){b.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent('Hello Viha Nutrition Clinic, I would like to book a consultation.');b.style.display='inline-block';}})();
+function submitForm(){
+  var g=function(i){return (document.getElementById(i).value||'').trim();};
+  if(WA_NUMBER){
+    if(!g('bName')||!g('bPhone')){alert('Please enter your name and phone number.');return;}
+    var t='Hello Viha Nutrition Clinic, I would like to book a consultation.\nName: '+g('bName')+'\nPhone: '+g('bPhone')+'\nGoal: '+g('bGoal')+(g('bDate')?'\nPreferred date: '+g('bDate'):'')+(g('bMsg')?'\nMessage: '+g('bMsg'):'');
+    window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(t),'_blank');
+    document.getElementById('sentNote').textContent='WhatsApp opened with your details. Press send there and we will confirm your slot.';
+  }
+  document.getElementById('formWrap').style.display='none';document.getElementById('sentMsg').style.display='block';
+}
 
 (function(){
   var KEY='viha_dash_v1';
@@ -609,6 +628,7 @@ function submitForm(){document.getElementById('formWrap').style.display='none';d
     var v=parseFloat($('wIn').value);if(!(v>=20&&v<=300)){$('wIn').focus();return;}
     S.w.push(Math.round(v*10)/10);if(S.w.length>30)S.w=S.w.slice(-30);$('wIn').value='';save();render();
   });
+  $('clearMeals').addEventListener('click',function(){S.meals=[];save();render();});
   $('resetAll').addEventListener('click',function(){S=seed();save();render();});
   render();
 })();
